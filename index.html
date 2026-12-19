@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guess the Animal · Owen’s Safari</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="badge"><svg viewBox="0 0 32 32" width="26" fill="#ffbf37"><ellipse cx="6" cy="13" rx="3.6" ry="5"/><ellipse cx="13" cy="7" rx="3.5" ry="5"/><ellipse cx="21" cy="7" rx="3.5" ry="5"/><ellipse cx="28" cy="14" rx="3.5" ry="5"/><path d="M7 23Q16 5 26 23Q31 33 17 29Q2 33 7 23"/></svg> Owen’s Safari</div>
+<div class="badge"><span>★</span> <b id="score">0 / 50</b></div></header>
+<main>
+<h1>Guess the <em>Animal!</em></h1>
+<div class="stage">
+<div id="art"><canvas id="picture" aria-label="Safari guide" role="img"></canvas></div>
+<section>
+<div class="row"><h2 id="prompt">Who am I?</h2>
+<button id="listen" aria-label="Read clues aloud"><svg viewBox="0 0 24 24" width="21" fill="currentColor"><path d="M2 9h4l6-5v16l-6-5H2z"/><path d="M15 8q4 4 0 8m3-11q7 7 0 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Listen</button></div>
+<ol id="clues"></ol>
+<div class="row guesses"><span id="count"></span><div id="dots" aria-hidden="true"></div></div>
+<form><input aria-label="Animal name" placeholder="Type an animal…" maxlength="48" autocomplete="off" spellcheck="false" enterkeyhint="go"><button>Guess</button></form>
+<p role="status" id="message"></p>
+<button id="next" hidden>Next animal →</button>
+<small id="history"></small>
+</section>
+</div>
+</main>
+<script src="animals.js"></script><script src="sprites.js"></script><script src="game.js"></script>
+</body></html>

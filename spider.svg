@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+<defs>
+<radialGradient id="fur" cx=".4" cy=".24" r=".78"><stop stop-color="#a88878"/><stop offset=".6" stop-color="#654038"/><stop offset="1" stop-color="#321e25"/></radialGradient>
+<g id="legs" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path id="feet" d="M145 126L70 40 28 118M122 147L42 106 12 194M125 165L50 177 38 245M142 179L95 218 99 270" stroke="#2e1b1c" stroke-width="22"/>
+<use href="#feet" style="opacity:.35" transform="translate(0 -4)"/>
+</g>
+<g id="eye"><ellipse rx="35" ry="43" fill="white"/><ellipse cy="4" rx="29" ry="37" fill="#291723"/><ellipse cx="-8" cy="-9" rx="10" ry="13" fill="white"/><circle cx="11" cy="13" r="5" fill="#fff"/></g>
+</defs>
+<use href="#legs"/><use href="#legs" transform="translate(400 0) scale(-1 1)"/>
+<g fill="url(#fur)" stroke="#27151e" stroke-width="5"><ellipse cx="200" cy="100" rx="93" ry="86"/><ellipse cx="200" cy="162" rx="111" ry="94"/></g>
+<use href="#eye" x="159" y="153"/><use href="#eye" x="241" y="153"/>
+<path d="M179 209Q200 239 221 209Z" fill="#ff9781" stroke="#241419" stroke-width="6"/>
+<g fill="#ec9779"><ellipse cx="132" cy="203" rx="15" ry="7"/><ellipse cx="268" cy="203" rx="15" ry="7"/></g></svg>
