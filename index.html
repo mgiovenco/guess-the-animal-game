@@ -8,14 +8,14 @@
 </head>
 <body>
 <header><div class="badge"><svg viewBox="0 0 32 32" width="26" fill="#ffbf37"><ellipse cx="6" cy="13" rx="3.6" ry="5"/><ellipse cx="13" cy="7" rx="3.5" ry="5"/><ellipse cx="21" cy="7" rx="3.5" ry="5"/><ellipse cx="28" cy="14" rx="3.5" ry="5"/><path d="M7 23Q16 5 26 23Q31 33 17 29Q2 33 7 23"/></svg> Owen’s Safari</div>
+<nav aria-label="Choose a game">
+<button aria-pressed="true" aria-label="Guess the Animal"><span>Guess the Animal</span><strong>Animal?</strong></button>
+<button aria-pressed="false" aria-label="Guess Where the Animal Is"><span>Guess Where the Animal Is</span><strong>Where?</strong></button>
+<button aria-pressed="false" aria-label="Guess What the Animal Is Doing"><span>Guess What the Animal Is Doing</span><strong>Doing what?</strong></button>
+</nav>
 <div class="badge"><span>★</span> <b id="score">0 / 50</b><b id="practiceScore" hidden></b></div></header>
 <main>
 <h1>Guess the <em>Animal!</em></h1>
-<nav aria-label="Choose a game">
-<button aria-pressed="true">Guess the Animal</button>
-<button aria-pressed="false">Guess Where the Animal Is</button>
-<button aria-pressed="false">Guess What the Animal Is Doing</button>
-</nav>
 <div class="stage" id="practice" hidden>
 <div id="scene" role="img"></div>
 <section>
