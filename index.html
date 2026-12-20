@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Guess the Animal · Owen’s Safari</title>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <header><div class="badge"><svg viewBox="0 0 32 32" width="26" fill="#ffbf37"><ellipse cx="6" cy="13" rx="3.6" ry="5"/><ellipse cx="13" cy="7" rx="3.5" ry="5"/><ellipse cx="21" cy="7" rx="3.5" ry="5"/><ellipse cx="28" cy="14" rx="3.5" ry="5"/><path d="M7 23Q16 5 26 23Q31 33 17 29Q2 33 7 23"/></svg> Owen’s Safari</div>
@@ -12,12 +12,13 @@
 <button aria-pressed="true" aria-label="Guess the Animal"><span>Guess the Animal</span><strong>Animal?</strong></button>
 <button aria-pressed="false" aria-label="Guess Where the Animal Is"><span>Guess Where the Animal Is</span><strong>Where?</strong></button>
 <button aria-pressed="false" aria-label="Guess What the Animal Is Doing"><span>Guess What the Animal Is Doing</span><strong>Doing what?</strong></button>
+<button aria-pressed="false" aria-label="Animal Positions"><span>Animal Positions</span><strong>Positions</strong></button>
 </nav>
 <div class="badge"><span>★</span> <b id="score">0 / 100</b><b id="practiceScore" hidden></b></div></header>
 <main>
 <h1>Guess the <em>Animal!</em></h1>
 <div class="stage" id="practice" hidden>
-<div id="scene"><img id="photos" data-file="scenes.png" src="scenes.png" alt="Animal picture" fetchpriority="high"><button id="retry" hidden>Reload picture</button></div>
+<div id="scene"><canvas id="position" width="800" height="800" role="img" hidden></canvas><img id="photos" data-file="scenes.png" src="scenes.png" alt="Animal picture" fetchpriority="high"><button id="retry" hidden>Reload picture</button></div>
 <section>
 <div class="row"><h2 id="question"></h2></div>
 <div id="choices"></div>
@@ -39,6 +40,6 @@
 </section>
 </div>
 </main>
-<script src="animals.js?v=4"></script><script src="sprites.js?v=4"></script><script src="game.js?v=4"></script>
-<script src="practice.js?v=4"></script>
+<script src="animals.js?v=5"></script><script src="sprites.js?v=5"></script><script src="game.js?v=5"></script>
+<script src="positions.js?v=5"></script><script src="practice.js?v=5"></script>
 </body></html>

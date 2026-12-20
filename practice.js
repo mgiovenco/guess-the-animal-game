@@ -111,15 +111,21 @@ function shuffle(items) {
 }
 
 const modes = [...document.querySelectorAll('nav button')]
-const games = [null, {}, {}]
+const games = [null, {}, {}, {}]
 let mode = 0
 
 function question(game) {
-  if (!game.order || game.index === scenes.length) {
-    game.order = shuffle(scenes.map((_,i) => i))
+  const cards = mode === 3 ? positions : scenes
+  if (!game.order || game.index === cards.length) {
+    game.order = shuffle(cards.map((_,i) => i))
     game.index = 0
   }
   const id = game.order[game.index]
+  if (mode === 3) {
+    game.options = shuffle([...positions[id].options])
+    game.tried = new Set()
+    return
+  }
   // Use specific alternatives so nearby objects don't make two answers true.
   const places = ['in a tent','on a swing','on the roof','in a swimming pool','in a cave',
     'on stage','on the couch','in the bathtub','in a fire truck','in a nest',
@@ -137,26 +143,18 @@ function drawPractice() {
   const game = games[mode]
   if (!game.order) question(game)
   const id = game.order[game.index]
-  const animal = scenes[id][0]
-  const answer = scenes[id][mode]
+  const card = mode === 3 ? positions[id] : null
+  const total = game.order.length
+  const animal = card ? card.animal : scenes[id][0]
+  const answer = card ? card.answer : scenes[id][mode]
   const correct = game.tried.has(answer)
-  const finished = correct && game.index === scenes.length-1
-  $('practiceScore').textContent = (game.index + Number(correct)) + ' / ' + scenes.length
-  // Original sheet has 12 tiles, then five sheets of 16 and one of 8.
-  const sheet = id < 12 ? 0 : 1 + Math.floor((id-12)/16)
-  const tile = sheet ? (id-12)%16 : id
-  const file = 'scenes' + (sheet || '') + '.png'
-  if (photos.dataset.file !== file) {
-    photos.dataset.file = file
-    photos.style.visibility = 'hidden'
-    photos.src = file
-    checkPicture()
-  }
-  photos.style.height = (sheet === 0 ? 300 : sheet === 6 ? 200 : 400) + '%'
-  photos.style.left = -(tile%4)*100 + '%'
-  photos.style.top = -Math.floor(tile/4)*100 + '%'
-  photos.alt = 'Picture of a ' + animal
-  $('question').textContent = mode === 1 ? 'Where is the '+animal+'?' : 'What is the '+animal+' doing?'
+  const finished = correct && game.index === total-1
+  $('practiceScore').textContent = (game.index + Number(correct)) + ' / ' + total
+  photos.hidden = !!card
+  $('position').hidden = !card
+  if (card) paintPosition(card)
+  else showPhoto(id, animal)
+  $('question').textContent = mode !== 2 ? 'Where is the '+animal+'?' : 'What is the '+animal+' doing?'
   $('choices').replaceChildren(...game.options.map((option,i) => {
     const button = document.createElement('button')
     button.textContent = option[0].toUpperCase()+option.slice(1)
@@ -177,6 +175,25 @@ function drawPractice() {
   $('advance').textContent = finished ? 'Great job! Play again' : 'Next picture →'
 }
 
+function showPhoto(id, animal) {
+  activeScene = null
+  // Original sheet has 12 tiles, then five sheets of 16 and one of 8.
+  const sheet = id < 12 ? 0 : 1 + Math.floor((id-12)/16)
+  const tile = sheet ? (id-12)%16 : id
+  const file = 'scenes' + (sheet || '') + '.png'
+  if (photos.dataset.file !== file) {
+    photos.dataset.file = file
+    photos.style.visibility = 'hidden'
+    photos.src = file
+    checkPicture()
+  }
+  photos.style.height = (sheet === 0 ? 300 : sheet === 6 ? 200 : 400) + '%'
+  photos.style.left = -(tile%4)*100 + '%'
+  photos.style.top = -Math.floor(tile/4)*100 + '%'
+  photos.alt = 'Picture of a ' + animal
+  checkPicture()
+}
+
 function nextFocusTarget() {
   return $('advance').hidden ? document.querySelector('#choices button:enabled') : $('advance')
 }
@@ -190,11 +207,17 @@ $('advance').onclick = () => {
 }
 const photos = $('photos')
 function checkPicture() {
+  if (mode === 3) return
   photos.style.visibility = photos.complete && photos.naturalWidth ? 'visible' : 'hidden'
   $('retry').hidden = !photos.complete || photos.naturalWidth > 0
 }
 photos.onerror = photos.onload = checkPicture
 $('retry').onclick = () => {
+  if (mode === 3) {
+    activeScene = null
+    drawPractice()
+    return
+  }
   photos.src = photos.dataset.file + '?retry=' + Date.now()
   checkPicture()
 }

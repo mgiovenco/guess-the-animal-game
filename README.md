@@ -9,3 +9,7 @@ Clues live in animals.js. The game uses the original Animals of the World sprite
 ## Picture games
 
 Choose Guess Where the Animal Is or Guess What the Animal Is Doing. Each mode shuffles 100 pictures independently and offers three choices per picture. Try again as needed. Switching modes keeps progress until the page reloads. Picture prompts in practice.js follow scenes.png through scenes6.png in reading order.
+
+## Animal Positions
+
+Find the animal in relation to one ball, two balls or a wooden box. The game shuffles 100 pictures covering ten position and distance phrases. Each picture has two or three choices and unlimited retries. The scene layouts live in positions.js.

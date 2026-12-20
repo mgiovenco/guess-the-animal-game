@@ -5,13 +5,11 @@ const deck = animals.slice()
 let current, guesses, solved = 0, done, drawing = 0
 
 // Keep the original safari atlas coordinates and remove neighboring sprite edges.
-async function show(id) {
-  const ticket = ++drawing
+async function animalTile(id) {
   const [sheet, rect, cuts = []] = sprites[id] || ['spider']
   const image = new Image()
   image.src = sheet === 'spider' ? 'spider.svg' : sheet + '.png'
   await image.decode()
-  if (ticket !== drawing) return
   const tile = document.createElement('canvas')
   const crop = rect || [0, 0, image.width, image.height]
   tile.width = crop[2]
@@ -21,6 +19,13 @@ async function show(id) {
   for (const [side, start, end, edge] of cuts) {
     pen.clearRect(side < 0 ? 0 : edge, start, side < 0 ? edge : tile.width - edge, end - start + 1)
   }
+  return tile
+}
+
+async function show(id) {
+  const ticket = ++drawing
+  const tile = await animalTile(id)
+  if (ticket !== drawing) return
   const canvas = $('picture')
   canvas.width = canvas.clientWidth * 2
   canvas.height = canvas.clientHeight * 2
