@@ -11,7 +11,95 @@ const scenes = [
   ['parrot','in the sky','flying'],
   ['cow','in the barn','drinking water'],
   ['penguin','on a snowy hill','sliding'],
-  ['bear','in a tent','playing a drum']
+  ['bear','in a tent','playing a drum'],
+  ["lion","in the bathroom","brushing its teeth"],
+  ["zebra","on a soccer field","kicking a ball"],
+  ["giraffe","beside a tree","eating leaves"],
+  ["hippo","in a swimming pool","floating on a pink ring"],
+  ["gorilla","in the gym","lifting weights"],
+  ["chimpanzee","on a picnic blanket","peeling a banana"],
+  ["rhino","in the garden","pushing a wheelbarrow"],
+  ["cheetah","on a racetrack","running"],
+  ["ostrich","at the playground","jumping rope"],
+  ["crocodile","in the kitchen","baking cookies"],
+  ["elephant","at an easel","painting a picture"],
+  ["meerkat","on the roof","looking through a telescope"],
+  ["flamingo","in a pond","standing on one leg"],
+  ["monkey","on a swing","swinging"],
+  ["leopard","on a tree branch","sleeping"],
+  ["buffalo","on a dirt road","pulling a wagon"],
+  ["tiger","in a boat","rowing"],
+  ["panda","in a bamboo forest","climbing bamboo"],
+  ["peacock","in a flower garden","showing its feathers"],
+  ["camel","in the desert","walking"],
+  ["red panda","on stage","playing the guitar"],
+  ["orangutan","in the bedroom","making the bed"],
+  ["snake","on a branch","curling around a branch"],
+  ["yak","in the mountains","eating grass"],
+  ["koala","in a tree","hugging a tree"],
+  ["kangaroo","on a basketball court","bouncing a ball"],
+  ["platypus","underwater","swimming"],
+  ["parrot","on a ship","perching on a wheel"],
+  ["frog","on a lily pad","catching a fly"],
+  ["butterfly","on a flower","drinking nectar"],
+  ["sloth","in a tree","hanging from a branch"],
+  ["toucan","on a fence","holding a banana"],
+  ["dog","in the park","chasing a ball"],
+  ["cat","in the kitchen","drinking milk"],
+  ["horse","on a farm","jumping over a fence"],
+  ["cow","in the barn","eating hay"],
+  ["sheep","on a grassy hill","flying a kite"],
+  ["goat","in the mountains","climbing rocks"],
+  ["pig","on the porch","blowing bubbles"],
+  ["donkey","on a path","carrying baskets"],
+  ["chicken","in a nest","sitting on eggs"],
+  ["duck","in the bathtub","taking a bath"],
+  ["goose","on the crosswalk","crossing the street"],
+  ["rabbit","in the garden","watering flowers"],
+  ["hamster","in a wheel","running"],
+  ["mouse","under the table","eating cheese"],
+  ["puppy","in a car","looking out the window"],
+  ["kitten","on a purple rug","playing with yarn"],
+  ["penguin","on a frozen lake","ice skating"],
+  ["polar bear","in the snow","building a snowman"],
+  ["seal","on the ice","balancing a ball"],
+  ["walrus","in the bathroom","brushing its tusks"],
+  ["dolphin","above the waves","jumping"],
+  ["whale","in the ocean","spouting water"],
+  ["shark","underwater","swimming"],
+  ["octopus","at a piano","playing the piano"],
+  ["crab","on the beach","building a sandcastle"],
+  ["turtle","on the sand","crawling"],
+  ["seahorse","underwater","curling its tail"],
+  ["starfish","on a rock","resting on a rock"],
+  ["jellyfish","underwater","floating"],
+  ["lobster","at a desk","cutting paper"],
+  ["puffin","on a cliff","carrying fish"],
+  ["sea lion","on a dock","waving"],
+  ["bear","at a picnic table","eating honey"],
+  ["fox","in the forest","reading a map"],
+  ["raccoon","beside a stream","washing an apple"],
+  ["squirrel","under a tree","burying an acorn"],
+  ["beaver","beside the water","chewing a log"],
+  ["skunk","in a flower garden","smelling a flower"],
+  ["deer","by a pond","drinking water"],
+  ["moose","on a mountain trail","carrying a backpack"],
+  ["owl","in a library","reading a book"],
+  ["eagle","above the mountains","flying"],
+  ["wolf","on a rock","howling"],
+  ["hedgehog","on the sidewalk","riding a skateboard"],
+  ["otter","in the river","floating on its back"],
+  ["bat","in a cave","hanging upside down"],
+  ["spider","in a window","spinning a web"],
+  ["porcupine","in the yard","raking leaves"],
+  ["llama","on the road","riding a bicycle"],
+  ["alpaca","in an armchair","knitting a scarf"],
+  ["ant","on the grass","carrying a leaf"],
+  ["bee","on a sunflower","collecting nectar"],
+  ["snail","on a mushroom","climbing"],
+  ["ladybug","on a leaf","sliding"],
+  ["dog","in a fire truck","driving"],
+  ["cat","on stage","playing the violin"]
 ]
 
 function shuffle(items) {
@@ -32,8 +120,16 @@ function question(game) {
     game.index = 0
   }
   const id = game.order[game.index]
-  const other = shuffle(scenes.filter((_,i) => i !== id))
-  game.options = shuffle([scenes[id], ...other.slice(0,2)]).map(row => row[mode])
+  // Use specific alternatives so nearby objects don't make two answers true.
+  const places = ['in a tent','on a swing','on the roof','in a swimming pool','in a cave',
+    'on stage','on the couch','in the bathtub','in a fire truck','in a nest',
+    'in the desert','on a frozen lake','in the gym','in a car','in the bathroom']
+  const actions = ['baking cookies','playing the guitar','building a snowman','knitting a scarf',
+    'jumping rope','flying a kite','reading a book','blowing bubbles','riding a bicycle',
+    'playing a drum','cutting paper','taking a bath','lifting weights','eating a carrot']
+  const answer = scenes[id][mode]
+  const alternatives = (mode === 1 ? places : actions).filter(text => text !== answer)
+  game.options = shuffle([answer, ...shuffle(alternatives).slice(0,2)])
   game.tried = new Set()
 }
 
@@ -46,8 +142,19 @@ function drawPractice() {
   const correct = game.tried.has(answer)
   const finished = correct && game.index === scenes.length-1
   $('practiceScore').textContent = (game.index + Number(correct)) + ' / ' + scenes.length
-  photos.style.left = -(id%4)*100 + '%'
-  photos.style.top = -Math.floor(id/4)*100 + '%'
+  // Original sheet has 12 tiles, then five sheets of 16 and one of 8.
+  const sheet = id < 12 ? 0 : 1 + Math.floor((id-12)/16)
+  const tile = sheet ? (id-12)%16 : id
+  const file = 'scenes' + (sheet || '') + '.png'
+  if (photos.dataset.file !== file) {
+    photos.dataset.file = file
+    photos.style.visibility = 'hidden'
+    photos.src = file
+    checkPicture()
+  }
+  photos.style.height = (sheet === 0 ? 300 : sheet === 6 ? 200 : 400) + '%'
+  photos.style.left = -(tile%4)*100 + '%'
+  photos.style.top = -Math.floor(tile/4)*100 + '%'
   photos.alt = 'Picture of a ' + animal
   $('question').textContent = mode === 1 ? 'Where is the '+animal+'?' : 'What is the '+animal+' doing?'
   $('choices').replaceChildren(...game.options.map((option,i) => {
@@ -83,11 +190,12 @@ $('advance').onclick = () => {
 }
 const photos = $('photos')
 function checkPicture() {
+  photos.style.visibility = photos.complete && photos.naturalWidth ? 'visible' : 'hidden'
   $('retry').hidden = !photos.complete || photos.naturalWidth > 0
 }
 photos.onerror = photos.onload = checkPicture
 $('retry').onclick = () => {
-  photos.src = 'scenes.png?retry=' + Date.now()
+  photos.src = photos.dataset.file + '?retry=' + Date.now()
   checkPicture()
 }
 checkPicture()

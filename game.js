@@ -115,7 +115,7 @@ form.onsubmit = event => {
   form.hidden = true
   $('prompt').textContent = current[1][0]
   $('message').textContent = (win ? 'You got it, Owen!' : 'Good try, Owen!') +
-    (deck.length ? '' : ' You found ' + solved + ' of 50 animals!')
+    (deck.length ? '' : ' You found ' + solved + ' of ' + animals.length + ' animals!')
   $('next').textContent = deck.length ? 'Next animal →' : 'Play again'
   $('next').hidden = false
   show(current[0])

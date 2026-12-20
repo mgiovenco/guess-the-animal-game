@@ -38,7 +38,7 @@ input:focus{outline:3px solid #55a773}
 @media(max-width:760px){
 header{padding:10px 12px 0}.badge{font-size:15px;padding:3px 11px;gap:6px}.badge span{font-size:22px}
 main{padding:20px 10px;min-height:calc(100svh - 94px)}h1{font-size:min(10vw,60px);margin-bottom:10px}
-.stage{flex-direction:column}#art{width:65%;align-self:center;margin:0}canvas{height:clamp(108px,22svh,185px)}
+.stage{flex-direction:column;gap:0}#art{width:65%;align-self:center;margin:0}canvas{height:clamp(108px,22svh,185px)}
 section{width:min(100%,540px);padding:17px;border-radius:25px;border-width:4px}
 body{font-size:17px}h2{font-size:27px}li{padding:8px 0;gap:9px}li:before{width:25px;line-height:25px}
 ol{margin:6px 0 12px}button,input{padding:10px;font-size:18px}#dots{font-size:17px;gap:2px}.guesses{font-size:15px}
@@ -51,7 +51,7 @@ nav button{font-size:18px;box-shadow:none;padding:10px 16px;border:0;border-radi
 nav button{background:transparent;font-size:15px;padding:7px 12px}
 nav strong{display:none;font-weight:600}
 nav button[aria-pressed=true]{background:#ffcf58;color:#523018}
-#scene{width:42%;aspect-ratio:1;position:relative;overflow:hidden;background:#fff2c6;border-radius:30px;box-shadow:0 0 0 5px #fff2c6,0 0 0 9px #754020,0 12px 0 0 #482816}
+#scene{flex-shrink:0;width:42%;aspect-ratio:1;position:relative;overflow:hidden;background:#fff2c6;border-radius:30px;box-shadow:0 0 0 5px #fff2c6,0 0 0 9px #754020,0 12px 0 0 #482816}
 #practice section{width:52%}
 #question{font-size:29px}
 
