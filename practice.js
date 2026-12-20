@@ -226,6 +226,13 @@ checkPicture()
 modes.forEach((button,i) => {
   button.onclick = () => {
     mode = i
+    const title = button.getAttribute('aria-label')
+    const split = title.lastIndexOf(' ') + 1
+    const accent = document.createElement('em')
+    accent.textContent = title.slice(split) + '!'
+    const heading = document.querySelector('h1')
+    heading.replaceChildren(title.slice(0, split), accent)
+    heading.classList.toggle('long-title', title.length > 20)
     modes.forEach((item,j) => item.setAttribute('aria-pressed',j===mode))
     $('original').hidden = mode !== 0
     $('score').hidden = mode !== 0
