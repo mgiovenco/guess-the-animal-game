@@ -8,10 +8,24 @@
 </head>
 <body>
 <header><div class="badge"><svg viewBox="0 0 32 32" width="26" fill="#ffbf37"><ellipse cx="6" cy="13" rx="3.6" ry="5"/><ellipse cx="13" cy="7" rx="3.5" ry="5"/><ellipse cx="21" cy="7" rx="3.5" ry="5"/><ellipse cx="28" cy="14" rx="3.5" ry="5"/><path d="M7 23Q16 5 26 23Q31 33 17 29Q2 33 7 23"/></svg> Owen’s Safari</div>
-<div class="badge"><span>★</span> <b id="score">0 / 50</b></div></header>
+<div class="badge"><span>★</span> <b id="score">0 / 50</b><b id="practiceScore" hidden></b></div></header>
 <main>
 <h1>Guess the <em>Animal!</em></h1>
-<div class="stage">
+<nav aria-label="Choose a game">
+<button aria-pressed="true">Guess the Animal</button>
+<button aria-pressed="false">Guess Where the Animal Is</button>
+<button aria-pressed="false">Guess What the Animal Is Doing</button>
+</nav>
+<div class="stage" id="practice" hidden>
+<div id="scene" role="img"></div>
+<section>
+<div class="row"><h2 id="question"></h2><button id="read">Listen</button></div>
+<div id="choices"></div>
+<p role="status" id="feedback"></p>
+<button id="advance" hidden></button>
+</section>
+</div>
+<div class="stage" id="original">
 <div id="art"><canvas id="picture" aria-label="Safari guide" role="img"></canvas></div>
 <section>
 <div class="row"><h2 id="prompt">Who am I?</h2>
@@ -26,4 +40,5 @@
 </div>
 </main>
 <script src="animals.js"></script><script src="sprites.js"></script><script src="game.js"></script>
+<script src="practice.js"></script>
 </body></html>
