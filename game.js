@@ -1,7 +1,6 @@
 const $ = id => document.getElementById(id)
 const form = document.querySelector('form')
 const input = form.querySelector('input')
-const speech = window.speechSynthesis
 const deck = animals.slice()
 let current, guesses, solved = 0, done, drawing = 0
 
@@ -68,7 +67,6 @@ function update() {
 }
 
 function round() {
-  speech?.cancel()
   current = deck.pop()
   guesses = new Map()
   done = false
@@ -111,7 +109,6 @@ form.onsubmit = event => {
     return
   }
   done = true
-  speech?.cancel()
   if (win) solved++
   update()
   document.querySelector('.guesses').hidden = true
@@ -133,13 +130,5 @@ $('next').onclick = () => {
     start()
   }
   window.scrollTo(0,0)
-}
-$('listen').hidden = !speech
-$('listen').onclick = () => {
-  speech.cancel()
-  const voice = new SpeechSynthesisUtterance($('prompt').textContent + '. ' + current[2].join(' '))
-  voice.lang = 'en-US'
-  voice.rate = .88
-  speech.speak(voice)
 }
 start()

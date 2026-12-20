@@ -46,8 +46,9 @@ function drawPractice() {
   const correct = game.tried.has(answer)
   const finished = correct && game.index === scenes.length-1
   $('practiceScore').textContent = (game.index + Number(correct)) + ' / ' + scenes.length
-  $('scene').style.backgroundPosition = (id%4)*100/3 + '% ' + Math.floor(id/4)*50 + '%'
-  $('scene').setAttribute('aria-label','Picture of a ' + animal)
+  photos.style.left = -(id%4)*100 + '%'
+  photos.style.top = -Math.floor(id/4)*100 + '%'
+  photos.alt = 'Picture of a ' + animal
   $('question').textContent = mode === 1 ? 'Where is the '+animal+'?' : 'What is the '+animal+' doing?'
   $('choices').replaceChildren(...game.options.map((option,i) => {
     const button = document.createElement('button')
@@ -56,7 +57,6 @@ function drawPractice() {
     button.disabled = correct || game.tried.has(option)
     if (correct && option === answer) button.className = 'right'
     button.onclick = () => {
-      speech?.cancel()
       game.tried.add(option)
       drawPractice()
       const focus = nextFocusTarget()
@@ -75,27 +75,25 @@ function nextFocusTarget() {
 }
 
 $('advance').onclick = () => {
-  speech?.cancel()
   const game = games[mode]
   game.index++
   question(game)
   drawPractice()
   window.scrollTo(0,0)
 }
-$('read').hidden = !speech
-$('read').onclick = () => {
-  speech.cancel()
-  const words = $('advance').hidden ?
-    $('question').textContent + ' ' + games[mode].options.join('. ') + '.' : $('feedback').textContent
-  const utterance = new SpeechSynthesisUtterance(words)
-  utterance.lang = 'en-US'
-  utterance.rate = .8
-  speech.speak(utterance)
+const photos = $('photos')
+function checkPicture() {
+  $('retry').hidden = !photos.complete || photos.naturalWidth > 0
 }
+photos.onerror = photos.onload = checkPicture
+$('retry').onclick = () => {
+  photos.src = 'scenes.png?retry=' + Date.now()
+  checkPicture()
+}
+checkPicture()
 
 modes.forEach((button,i) => {
   button.onclick = () => {
-    speech?.cancel()
     mode = i
     modes.forEach((item,j) => item.setAttribute('aria-pressed',j===mode))
     $('original').hidden = mode !== 0
