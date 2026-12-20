@@ -12,4 +12,4 @@ Choose Guess Where the Animal Is or Guess What the Animal Is Doing. Each mode sh
 
 ## Animal Positions
 
-Find the animal in relation to one ball, two balls or a wooden box. The game shuffles 100 pictures covering ten position and distance phrases. Each picture has two or three choices and unlimited retries. The scene layouts live in positions.js.
+Find the animal in relation to one ball, two balls or a wooden box. The game shuffles 100 pictures covering ten position and distance phrases. Each picture has two choices and unlimited retries. Above and below are paired together. No question requires knowing left or right. The scene layouts live in positions.js.

@@ -1,7 +1,8 @@
 // Ten examples of each relationship, with a different animal in each example.
 const positionGroups = [
-  ['ball', ['above', 'below', 'next to']],
-  ['balls', ['to the left of', 'between', 'to the right of']],
+  ['ball', ['above', 'below']],
+  ['balls', ['between', 'not between']],
+  ['box', ['next to', 'inside']],
   ['box', ['in front of', 'behind']],
   ['ball', ['close to', 'far from']]
 ]
@@ -95,16 +96,28 @@ async function paintPosition(card) {
   switch (card.word) {
     case 'above': animal(200,116,170); ball(200,300,59); break
     case 'below': ball(200,94,58); animal(200,277,178); break
-    case 'next to': animal(125,225,174); ball(277,248,63); break
+    case 'next to':
+      animal(110,231,170)
+      c.save()
+      c.translate(170,140)
+      c.scale(.6,.6)
+      box(155)
+      c.restore()
+      break
+    case 'inside':
+      box(130)
+      animal(200,160,194)
+      box(218)
+      break
     case 'behind': animal(200,180,214); box(211); break
     case 'in front of': box(104); animal(200,245,218); break
     case 'close to': ball(95,258,55); animal(233,235,156); break
     case 'far from': ball(62,290,48); animal(322,142,124); break
-    default: {
-      const slots = [72,200,328]
-      const index = positionGroups[1][1].indexOf(card.word)
-      animal(slots.splice(index,1)[0],226,130)
-      for(const x of slots) ball(x,249,42)
-    }
+    case 'between':
+      ball(72,249,42); animal(200,226,130); ball(328,249,42)
+      break
+    case 'not between':
+      animal(80,226,130); ball(219,249,42); ball(320,249,42)
+      break
   }
 }
