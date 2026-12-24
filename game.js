@@ -114,7 +114,10 @@ form.onsubmit = event => {
     return
   }
   done = true
-  if (win) solved++
+  if (win) {
+    solved++
+    celebrateRound()
+  }
   update()
   document.querySelector('.guesses').hidden = true
   form.hidden = true

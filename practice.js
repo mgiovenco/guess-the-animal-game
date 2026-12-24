@@ -123,6 +123,7 @@ function question(game) {
   }
   const id = game.order[game.index]
   if (mode === 4) {
+    game.rewarded = false
     game.tried = new Set()
     return
   }
@@ -193,6 +194,7 @@ function drawPractice() {
     button.disabled = correct || game.tried.has(option)
     if (correct && option === answer) button.className = 'right'
     button.onclick = () => {
+      if (option === answer && !game.tried.has(option)) celebrateRound()
       game.tried.add(option)
       drawPractice()
       const focus = nextFocusTarget()

@@ -142,6 +142,10 @@ function describeScene(game, id) {
     box.onchange = () => {
       if (box.checked) checks.add(i)
       else checks.delete(i)
+      if (!game.rewarded && checks.size === prompts.length) {
+        game.rewarded = true
+        celebrateRound()
+      }
       progress()
     }
     label.append(box, prompt)

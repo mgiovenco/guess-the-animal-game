@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Guess the Animal · Owen’s Safari</title>
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <header><div class="badge"><svg viewBox="0 0 32 32" width="26" fill="#ffbf37"><ellipse cx="6" cy="13" rx="3.6" ry="5"/><ellipse cx="13" cy="7" rx="3.5" ry="5"/><ellipse cx="21" cy="7" rx="3.5" ry="5"/><ellipse cx="28" cy="14" rx="3.5" ry="5"/><path d="M7 23Q16 5 26 23Q31 33 17 29Q2 33 7 23"/></svg> Owen’s Safari</div>
@@ -43,6 +43,25 @@
 </section>
 </div>
 </main>
-<script src="animals.js?v=5"></script><script src="sprites.js?v=5"></script><script src="game.js?v=5"></script>
-<script src="positions.js?v=7"></script><script src="describe.js?v=2"></script><script src="math.js?v=1"></script><script src="reading.js?v=1"></script><script src="practice.js?v=10"></script>
+<div id="reward" role="status" hidden>
+<svg viewBox="0 0 230 205" width="155" aria-hidden="true" fill="#ac9aff" stroke="#24234c" stroke-width="5" stroke-linejoin="round">
+  <path d="M154 176Q218 192 209 131Q208 110 199 125T189 147Q180 164 151 150Z"/>
+  <rect x="71" y="119" width="88" height="74" rx="32"/>
+  <rect x="51" y="166" width="52" height="28" rx="14" fill="#ece7ff"/>
+  <rect x="127" y="166" width="52" height="28" rx="14" fill="#ece7ff"/>
+  <path d="M115 49V19"/><circle cx="115" cy="14" r="10" fill="#ffd459"/>
+  <path d="M45 80L37 17Q36 6 47 12L91 44H139L183 12Q194 6 193 17L185 80"/>
+  <rect x="28" y="39" width="174" height="105" rx="46"/>
+  <rect x="40" y="51" width="150" height="81" rx="36" fill="#182540"/>
+  <path d="M62 91Q75 62 88 91M142 91Q155 62 168 91" stroke="#73ffdf" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <ellipse cx="115" cy="110" rx="12" ry="12" fill="#ff95bb" stroke="none"/>
+  <path d="M107 85H123L115 93Z" fill="#ffd459" stroke="none"/>
+  <path d="M21 72V110M209 72V110" stroke="#ffbf37" stroke-width="12" stroke-linecap="round"/>
+  <path d="M115 155L121 165L132 167L123 176L125 187L115 182L105 187L107 176L98 167L109 165Z" fill="#ffcf58" stroke-width="3"/>
+</svg>
+<b id="rewardText"></b><span>Meow! Meow! Meow!</span>
+</div>
+<script src="reward.js"></script>
+<script src="animals.js?v=5"></script><script src="sprites.js?v=5"></script><script src="game.js?v=6"></script>
+<script src="positions.js?v=7"></script><script src="describe.js?v=3"></script><script src="math.js?v=1"></script><script src="reading.js?v=2"></script><script src="practice.js?v=11"></script>
 </body></html>
