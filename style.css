@@ -95,7 +95,7 @@ h1.long-title{font-size:min(5vw,68px);text-wrap:balance;line-height:1.12}
 .describing #feedback{font-size:18px;margin-top:10px}
 .describing #question{font-size:28px}
 main:has(.describing:not([hidden])) h1{margin-bottom:24px}
-@media(max-width:1400px){nav span{display:none}nav strong{display:inline}}
+@media(max-width:1550px){nav span{display:none}nav strong{display:inline}}
 @media(max-width:900px){nav button{padding-inline:7px;font-size:13px}}
 @media(max-width:760px){
   nav{flex-wrap:wrap;justify-content:center}
@@ -110,4 +110,17 @@ main:has(.describing:not([hidden])) h1{margin-bottom:24px}
 .math #choices{grid-template-columns:repeat(3,1fr)}
 .math #choices button{text-align:center;font-size:36px;padding:10px 0}
 .math #choices button:before{display:none}
-@media(max-width:480px){nav{display:grid;grid-template-columns:repeat(3,1fr)}}
+
+
+.reading #choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+.reading #choices button{text-align:center;font:700 clamp(23px,3.3vw,36px) Arial,sans-serif;padding:12px 0}
+.reading #choices button:before{display:none}
+@media(max-width:600px){
+  nav{display:grid;grid-template-columns:repeat(4,1fr);width:100%}
+  nav button{padding:9px 2px}
+  nav button:last-child{grid-column:span 2}
+}
+@media(min-width:761px) and (max-width:1000px){
+  header{grid-template-columns:1fr auto;row-gap:8px}
+  nav{grid-row:2;grid-column:1/-1;justify-self:center;flex-wrap:wrap;justify-content:center}
+}

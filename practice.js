@@ -115,14 +115,19 @@ const games = modes.map(() => ({}))
 let mode = 0
 
 function question(game) {
-  const cards = mode === 5 ? mathCards : mode === 3 ? positions : mode === 4 ? storyCards : scenes
+  const cards = [null, scenes, scenes, positions, storyCards, mathCards, readingCards][mode]
   if (!game.order || game.index === cards.length) {
-    game.order = shuffle(cards.map((_,i) => i))
+    game.order = mode === 6 ? readingOrder() : shuffle(cards.map((_,i) => i))
     game.index = 0
     if (mode === 4) game.completed = 0
   }
   const id = game.order[game.index]
   if (mode === 4) {
+    game.tried = new Set()
+    return
+  }
+  if (mode === 6) {
+    game.options = readingOptions(cards[id])
     game.tried = new Set()
     return
   }
@@ -155,9 +160,11 @@ function drawPractice() {
   const game = games[mode]
   if (!game.order) question(game)
   const id = game.order[game.index]
+  const reading = mode === 6
+  $('practice').classList.toggle('reading', reading)
   const math = mode === 5
   $('practice').classList.toggle('math', math)
-  const card = math ? mathCards[id] : mode === 3 ? positions[id] : null
+  const card = reading ? readingCards[id] : math ? mathCards[id] : mode === 3 ? positions[id] : null
   const total = game.order.length
   $('practice').classList.toggle('describing', mode === 4)
   if (mode === 4) {
@@ -174,13 +181,14 @@ function drawPractice() {
   $('practiceScore').textContent = (game.index + Number(correct)) + ' / ' + total
   photos.hidden = !!card
   $('position').hidden = !card
-  if (math) paintMath(card, correct)
+  if (reading) paintReading(card, correct)
+  else if (math) paintMath(card, correct)
   else if (card) paintPosition(card)
   else showPhoto(id, animal)
-  $('question').textContent = math ? mathPrompt(card) : mode !== 2 ? 'Where is the '+animal+'?' : 'What is the '+animal+' doing?'
+  $('question').textContent = reading ? card.prompt : math ? mathPrompt(card) : mode !== 2 ? 'Where is the '+animal+'?' : 'What is the '+animal+' doing?'
   $('choices').replaceChildren(...game.options.map((option,i) => {
     const button = document.createElement('button')
-    button.textContent = option[0].toUpperCase()+option.slice(1)
+    button.textContent = reading ? option : option[0].toUpperCase()+option.slice(1)
     button.dataset.letter = 'ABC'[i]
     button.disabled = correct || game.tried.has(option)
     if (correct && option === answer) button.className = 'right'
@@ -192,7 +200,7 @@ function drawPractice() {
     }
     return button
   }))
-  $('feedback').textContent = math
+  $('feedback').textContent = reading ? readingFeedback(card, game, correct) : math
     ? correct ? 'Great counting, Owen!' : game.tried.size
       ? card.add ? 'Count both groups together.' : 'Count only the animals without an X.'
       : ''
@@ -241,13 +249,13 @@ $('advance').onclick = () => {
 }
 const photos = $('photos')
 function checkPicture() {
-  if (mode === 3 || mode === 5) return
+  if ([3,5,6].includes(mode)) return
   photos.style.visibility = photos.complete && photos.naturalWidth ? 'visible' : 'hidden'
   $('retry').hidden = !photos.complete || photos.naturalWidth > 0
 }
 photos.onerror = photos.onload = checkPicture
 $('retry').onclick = () => {
-  if (mode === 3 || mode === 5) {
+  if ([3,5,6].includes(mode)) {
     activeScene = null
     drawPractice()
     return
