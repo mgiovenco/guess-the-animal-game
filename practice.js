@@ -111,7 +111,7 @@ function shuffle(items) {
 }
 
 const modes = [...document.querySelectorAll('nav button')]
-const games = [null, {}, {}, {}]
+const games = [null, {}, {}, {}, {}]
 let mode = 0
 
 function question(game) {
@@ -119,8 +119,13 @@ function question(game) {
   if (!game.order || game.index === cards.length) {
     game.order = shuffle(cards.map((_,i) => i))
     game.index = 0
+    if (mode === 4) game.completed = 0
   }
   const id = game.order[game.index]
+  if (mode === 4) {
+    game.tried = new Set()
+    return
+  }
   if (mode === 3) {
     game.options = shuffle([...positions[id].options])
     game.tried = new Set()
@@ -146,6 +151,14 @@ function drawPractice() {
   const card = mode === 3 ? positions[id] : null
   const total = game.order.length
   const animal = card ? card.animal : scenes[id][0]
+  $('practice').classList.toggle('describing', mode === 4)
+  if (mode === 4) {
+    photos.hidden = false
+    $('position').hidden = true
+    showPhoto(id, animal)
+    describeScene(game, id)
+    return
+  }
   const answer = card ? card.answer : scenes[id][mode]
   const correct = game.tried.has(answer)
   const finished = correct && game.index === total-1
@@ -200,6 +213,7 @@ function nextFocusTarget() {
 
 $('advance').onclick = () => {
   const game = games[mode]
+  if (mode === 4 && game.tried.size === $('choices').childElementCount) game.completed++
   game.index++
   question(game)
   drawPractice()
