@@ -16,4 +16,4 @@ Find the animal in relation to one ball, two balls or a wooden box. The game shu
 
 ## Describe a Scene
 
-Look at each of 100 shuffled pictures together. Answer the eight questions aloud and tap each row as you go. Checking every box earns a star. Skip ahead with Next picture whenever you like. Switching games keeps the current checklist until reload. The game never records or grades speech. Picture-specific prompts live in describe.js.
+Look at each of 100 exclusive shuffled illustrations together. Answer the eight questions aloud and tap each row as you go. Checking every box earns a star. Skip ahead with Next picture whenever you like. Switching games keeps the current checklist until reload. The five story sheets (story1.png through story5.png) are separate from the Where and Doing pictures. The game never records or grades speech. Picture-specific prompts live in describe.js.

@@ -115,7 +115,7 @@ const games = [null, {}, {}, {}, {}]
 let mode = 0
 
 function question(game) {
-  const cards = mode === 3 ? positions : scenes
+  const cards = mode === 3 ? positions : mode === 4 ? storyCards : scenes
   if (!game.order || game.index === cards.length) {
     game.order = shuffle(cards.map((_,i) => i))
     game.index = 0
@@ -150,15 +150,15 @@ function drawPractice() {
   const id = game.order[game.index]
   const card = mode === 3 ? positions[id] : null
   const total = game.order.length
-  const animal = card ? card.animal : scenes[id][0]
   $('practice').classList.toggle('describing', mode === 4)
   if (mode === 4) {
     photos.hidden = false
     $('position').hidden = true
-    showPhoto(id, animal)
+    showStory(id)
     describeScene(game, id)
     return
   }
+  const animal = card ? card.animal : scenes[id][0]
   const answer = card ? card.answer : scenes[id][mode]
   const correct = game.tried.has(answer)
   const finished = correct && game.index === total-1
@@ -189,21 +189,27 @@ function drawPractice() {
 }
 
 function showPhoto(id, animal) {
-  activeScene = null
   // Original sheet has 12 tiles, then five sheets of 16 and one of 8.
   const sheet = id < 12 ? 0 : 1 + Math.floor((id-12)/16)
   const tile = sheet ? (id-12)%16 : id
   const file = 'scenes' + (sheet || '') + '.png'
+  showTile(file, tile, 4, sheet === 0 ? 3 : sheet === 6 ? 2 : 4, 'Picture of a ' + animal)
+}
+
+function showTile(file, tile, columns, rows, alt, inset = 0) {
+  activeScene = null
   if (photos.dataset.file !== file) {
     photos.dataset.file = file
     photos.style.visibility = 'hidden'
     photos.src = file
     checkPicture()
   }
-  photos.style.height = (sheet === 0 ? 300 : sheet === 6 ? 200 : 400) + '%'
-  photos.style.left = -(tile%4)*100 + '%'
-  photos.style.top = -Math.floor(tile/4)*100 + '%'
-  photos.alt = 'Picture of a ' + animal
+  const scale = 100 / (1 - 2 * inset)
+  photos.style.width = columns * scale + '%'
+  photos.style.height = rows * scale + '%'
+  photos.style.left = -(tile % columns + inset) * scale + '%'
+  photos.style.top = -(Math.floor(tile / columns) + inset) * scale + '%'
+  photos.alt = alt
   checkPicture()
 }
 
