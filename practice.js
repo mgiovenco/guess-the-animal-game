@@ -111,11 +111,11 @@ function shuffle(items) {
 }
 
 const modes = [...document.querySelectorAll('nav button')]
-const games = [null, {}, {}, {}, {}]
+const games = modes.map(() => ({}))
 let mode = 0
 
 function question(game) {
-  const cards = mode === 3 ? positions : mode === 4 ? storyCards : scenes
+  const cards = mode === 5 ? mathCards : mode === 3 ? positions : mode === 4 ? storyCards : scenes
   if (!game.order || game.index === cards.length) {
     game.order = shuffle(cards.map((_,i) => i))
     game.index = 0
@@ -123,6 +123,13 @@ function question(game) {
   }
   const id = game.order[game.index]
   if (mode === 4) {
+    game.tried = new Set()
+    return
+  }
+  if (mode === 5) {
+    const answer = cards[id].answer
+    const others = shuffle(["0","1","2","3","4","5"].filter(n => n !== answer))
+    game.options = shuffle([answer, ...others.slice(0, 2)])
     game.tried = new Set()
     return
   }
@@ -148,7 +155,9 @@ function drawPractice() {
   const game = games[mode]
   if (!game.order) question(game)
   const id = game.order[game.index]
-  const card = mode === 3 ? positions[id] : null
+  const math = mode === 5
+  $('practice').classList.toggle('math', math)
+  const card = math ? mathCards[id] : mode === 3 ? positions[id] : null
   const total = game.order.length
   $('practice').classList.toggle('describing', mode === 4)
   if (mode === 4) {
@@ -165,9 +174,10 @@ function drawPractice() {
   $('practiceScore').textContent = (game.index + Number(correct)) + ' / ' + total
   photos.hidden = !!card
   $('position').hidden = !card
-  if (card) paintPosition(card)
+  if (math) paintMath(card, correct)
+  else if (card) paintPosition(card)
   else showPhoto(id, animal)
-  $('question').textContent = mode !== 2 ? 'Where is the '+animal+'?' : 'What is the '+animal+' doing?'
+  $('question').textContent = math ? mathPrompt(card) : mode !== 2 ? 'Where is the '+animal+'?' : 'What is the '+animal+' doing?'
   $('choices').replaceChildren(...game.options.map((option,i) => {
     const button = document.createElement('button')
     button.textContent = option[0].toUpperCase()+option.slice(1)
@@ -182,10 +192,14 @@ function drawPractice() {
     }
     return button
   }))
-  $('feedback').textContent = correct ? 'The '+animal+' is '+answer+'.' :
+  $('feedback').textContent = math
+    ? correct ? 'Great counting, Owen!' : game.tried.size
+      ? card.add ? 'Count both groups together.' : 'Count only the animals without an X.'
+      : ''
+    : correct ? 'The '+animal+' is '+answer+'.' :
     game.tried.size ? 'Look again, Owen. Try another one!' : ''
   $('advance').hidden = !correct
-  $('advance').textContent = finished ? 'Great job! Play again' : 'Next picture →'
+  $('advance').textContent = finished ? 'Great job! Play again' : math ? 'Next puzzle →' : 'Next picture →'
 }
 
 function showPhoto(id, animal) {
@@ -227,13 +241,13 @@ $('advance').onclick = () => {
 }
 const photos = $('photos')
 function checkPicture() {
-  if (mode === 3) return
+  if (mode === 3 || mode === 5) return
   photos.style.visibility = photos.complete && photos.naturalWidth ? 'visible' : 'hidden'
   $('retry').hidden = !photos.complete || photos.naturalWidth > 0
 }
 photos.onerror = photos.onload = checkPicture
 $('retry').onclick = () => {
-  if (mode === 3) {
+  if (mode === 3 || mode === 5) {
     activeScene = null
     drawPractice()
     return

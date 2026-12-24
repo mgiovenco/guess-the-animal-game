@@ -106,3 +106,8 @@ main:has(.describing:not([hidden])) h1{margin-bottom:24px}
 }
 
 @media(min-width:761px){main:has(.describing:not([hidden])){min-height:calc(100svh - 68px);padding-block:24px}}
+
+.math #choices{grid-template-columns:repeat(3,1fr)}
+.math #choices button{text-align:center;font-size:36px;padding:10px 0}
+.math #choices button:before{display:none}
+@media(max-width:480px){nav{display:grid;grid-template-columns:repeat(3,1fr)}}
